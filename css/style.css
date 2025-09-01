@@ -1,0 +1,474 @@
+/* Base Styles */
+:root {
+    --deep-blue: #1a237e;
+    --ocean-blue: #0d47a1;
+    --coral: #ff7043;
+    --coral-light: #ff5722;
+    --bioluminescent: #00e5ff;
+    --bioluminescent-light: #18ffff;
+    --dark-bg: #121212;
+    --darker-bg: #1e1e1e;
+    --text-light: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Portal Container */
+.portal-container {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Aquatic Background */
+.aquatic-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--deep-blue), var(--ocean-blue));
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, var(--bioluminescent) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+    animation: particleFloat 20s linear infinite;
+}
+
+.waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('../assets/images/wave.svg') repeat-x;
+    animation: waveMove 10s linear infinite;
+}
+
+/* Portal Interface */
+.portal-interface {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.portal-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.portal-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--bioluminescent);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: var(--text-dim);
+}
+
+/* Upload Section */
+.upload-section {
+    margin-bottom: 3rem;
+}
+
+.upload-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.upload-area {
+    border: 2px dashed var(--bioluminescent);
+    border-radius: 15px;
+    padding: 3rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--bioluminescent-light);
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.upload-icon {
+    width: 64px;
+    height: 64px;
+    opacity: 0.7;
+}
+
+.upload-button {
+    background: var(--coral);
+    color: var(--text-light);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-button:hover {
+    background: var(--coral-light);
+    transform: translateY(-2px);
+}
+
+/* Games Section */
+.games-section {
+    margin-bottom: 3rem;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.game-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+}
+
+.game-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.game-title {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 0.5rem;
+    color: var(--bioluminescent);
+}
+
+.game-description {
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.play-button {
+    background: transparent;
+    border: 2px solid var(--bioluminescent);
+    color: var(--bioluminescent);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.play-button:hover {
+    background: var(--bioluminescent);
+    color: var(--dark-bg);
+}
+
+/* Magic 8-Ball */
+.magic-ball {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 150px;
+    height: 150px;
+    background: var(--darker-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.magic-ball:hover {
+    transform: scale(1.05);
+}
+
+.ball-content {
+    width: 80%;
+    height: 80%;
+    background: var(--bioluminescent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.response-window {
+    background: var(--dark-bg);
+    border-radius: 10px;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+/* Progress Section */
+.progress-section {
+    margin-bottom: 3rem;
+}
+
+.progress-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.progress-bar {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--coral);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* Results Section */
+.results-section {
+    margin-bottom: 3rem;
+}
+
+.results-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.data-preview {
+    margin-bottom: 2rem;
+}
+
+.preview-table {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.export-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.export-button {
+    background: var(--coral);
+    color: var(--text-light);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.export-button:hover {
+    background: var(--coral-light);
+    transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-50px);
+    }
+}
+
+@keyframes waveMove {
+    0% {
+        background-position-x: 0;
+    }
+    100% {
+        background-position-x: 1000px;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .portal-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .upload-area {
+        padding: 2rem;
+    }
+
+    .magic-ball {
+        width: 100px;
+        height: 100px;
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.history-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.history-button {
+    background: var(--bioluminescent);
+    color: var(--dark-bg);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.history-button:hover {
+    background: var(--bioluminescent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem 0 1rem 0;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background: rgba(0, 229, 255, 0.08);
+    border: 2px solid var(--bioluminescent);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,229,255,0.08);
+}
+
+.timeline-node.current {
+    border-color: var(--coral);
+    box-shadow: 0 0 16px var(--coral);
+}
+
+.timeline-node .timeline-icon {
+    width: 32px;
+    height: 32px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.timeline-node .timeline-summary {
+    font-size: 0.7rem;
+    color: var(--bioluminescent);
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    word-break: break-word;
+}
+
+.timeline-node .timeline-timestamp {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.timeline-connector {
+    width: 40px;
+    height: 2px;
+    background: var(--bioluminescent);
+    margin: 0 0.2rem;
+    border-radius: 1px;
+}
+
+@media (max-width: 768px) {
+    .timeline-container {
+        gap: 0.5rem;
+    }
+    .timeline-node {
+        width: 40px;
+        height: 40px;
+    }
+    .timeline-node .timeline-icon {
+        width: 20px;
+        height: 20px;
+    }
+} 

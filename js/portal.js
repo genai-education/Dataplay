@@ -1,0 +1,1 @@
+// Stub for portal.js - not needed, included for compatibility. 

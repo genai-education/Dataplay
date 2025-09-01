@@ -1,0 +1,260 @@
+/* Bubble Animations */
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+.bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: bubbleFloat 4s ease-in infinite;
+}
+
+/* Glow Effects */
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 5px var(--bioluminescent),
+                    0 0 10px var(--bioluminescent),
+                    0 0 15px var(--bioluminescent);
+    }
+    50% {
+        box-shadow: 0 0 10px var(--bioluminescent),
+                    0 0 20px var(--bioluminescent),
+                    0 0 30px var(--bioluminescent);
+    }
+    100% {
+        box-shadow: 0 0 5px var(--bioluminescent),
+                    0 0 10px var(--bioluminescent),
+                    0 0 15px var(--bioluminescent);
+    }
+}
+
+.glow {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Magic 8-Ball Shake */
+@keyframes shake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+.magic-ball.shaking {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Portal Entrance Animation */
+@keyframes portalEntrance {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.portal-interface {
+    animation: portalEntrance 0.8s ease-out;
+}
+
+/* Game Card Hover Effects */
+@keyframes cardHover {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.game-card:hover {
+    animation: cardHover 1s ease-in-out infinite;
+}
+
+/* Progress Bar Fill Animation */
+@keyframes progressFill {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: var(--progress);
+    }
+}
+
+.progress-fill {
+    animation: progressFill 1s ease-out forwards;
+}
+
+/* Upload Area Pulse */
+@keyframes uploadPulse {
+    0% {
+        border-color: var(--bioluminescent);
+    }
+    50% {
+        border-color: var(--bioluminescent-light);
+    }
+    100% {
+        border-color: var(--bioluminescent);
+    }
+}
+
+.upload-area.drag-over {
+    animation: uploadPulse 1s ease-in-out infinite;
+}
+
+/* Response Text Fade */
+@keyframes textFade {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.response-window p {
+    animation: textFade 0.5s ease-out;
+}
+
+/* Export Button Hover Effect */
+@keyframes buttonGlow {
+    0% {
+        box-shadow: 0 0 5px var(--coral);
+    }
+    50% {
+        box-shadow: 0 0 15px var(--coral);
+    }
+    100% {
+        box-shadow: 0 0 5px var(--coral);
+    }
+}
+
+.export-button:hover {
+    animation: buttonGlow 1s ease-in-out infinite;
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--bioluminescent);
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Success Animation */
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-animation {
+    animation: successPulse 0.5s ease-in-out;
+}
+
+/* Error Shake */
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.error-animation {
+    animation: errorShake 0.5s ease-in-out;
+}
+
+/* Game Icon Rotation */
+@keyframes iconRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.game-icon.active {
+    animation: iconRotate 2s linear infinite;
+}
+
+/* Wave Animation */
+@keyframes waveRise {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.wave-animation {
+    animation: waveRise 1s ease-out;
+}
+
+/* Particle Trail */
+@keyframes particleTrail {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+.particle-trail {
+    position: absolute;
+    background: var(--bioluminescent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleTrail 1s ease-out forwards;
+} 

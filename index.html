@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataPlay Portal 🌊</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="portal-container">
+        <!-- Aquatic Background -->
+        <div class="aquatic-background">
+            <div class="particles"></div>
+            <div class="waves"></div>
+        </div>
+
+        <!-- Main Portal Interface -->
+        <div class="portal-interface">
+            <header class="portal-header">
+                <h1>DataPlay Portal</h1>
+                <p class="subtitle">Transform your data through interactive games</p>
+            </header>
+
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-area" id="dropZone">
+                        <input type="file" id="fileInput" accept=".xlsx,.csv" hidden>
+                        <div class="upload-content">
+                            <img src="assets/images/upload-icon.svg" alt="Upload" class="upload-icon">
+                            <p>Drag & drop your .xlsx or .csv file here</p>
+                            <button class="upload-button" onclick="document.getElementById('fileInput').click()">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Section -->
+            <section class="games-section" id="gamesSection" style="display: none;">
+                <h2>Available Games</h2>
+                <div class="games-grid">
+                    <!-- Game cards will be dynamically generated here -->
+                </div>
+            </section>
+
+            <!-- Magic 8-Ball Interface -->
+            <div class="magic-ball" id="magicBall">
+                <div class="ball-content">
+                    <div class="response-window">
+                        <p id="responseText">Ask me about your data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <h2>Processing Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span class="current-game">Current Game: <span id="currentGameName">-</span></span>
+                        <span class="completion">Completion: <span id="completionPercentage">0%</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Processing Results</h2>
+                <div class="results-container">
+                    <div class="data-preview">
+                        <h3>Data Preview</h3>
+                        <div class="preview-table" id="previewTable"></div>
+                    </div>
+                    <div class="export-options">
+                        <button class="export-button" id="exportExcel">Export as Excel</button>
+                        <button class="export-button" id="exportCSV">Export as CSV</button>
+                    </div>
+                    <div class="history-controls">
+                        <button class="history-button" id="undoButton">Undo</button>
+                        <button class="history-button" id="redoButton">Redo</button>
+                    </div>
+                    <div class="timeline-container" id="timelineContainer"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Game Templates -->
+    <template id="gameCardTemplate">
+        <div class="game-card">
+            <div class="game-icon"></div>
+            <h3 class="game-title"></h3>
+            <p class="game-description"></p>
+            <button class="play-button">Play Game</button>
+        </div>
+    </template>
+
+    <!-- Scripts -->
+    <script src="js/core/dataModel.js"></script>
+    <script src="js/core/history.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/portal.js"></script>
+    <script src="js/fileHandler.js"></script>
+    <script src="js/games/diver.js"></script>
+    <script src="js/games/classifier.js"></script>
+    <script src="js/games/weaver.js"></script>
+    <script src="js/games/hunter.js"></script>
+    <script src="js/games/calculator.js"></script>
+    <script src="js/games/impact.js"></script>
+</body>
+</html> 

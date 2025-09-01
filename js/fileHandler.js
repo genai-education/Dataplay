@@ -1,0 +1,1 @@
+// Stub for fileHandler.js - not needed, included for compatibility. 
